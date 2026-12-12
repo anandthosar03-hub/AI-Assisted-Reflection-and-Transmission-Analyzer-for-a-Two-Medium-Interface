@@ -233,12 +233,4 @@ The only browser storage used is `localStorage` for the theme preference, and it
 
 The app includes 19 IEEE-style references (see the **References** tab). They cover Griffiths, Jackson, Born & Wolf, Cheng, Sadiku, Balanis, Hayt & Buck, Ramo/Whinnery/Van Duzer, Hecht, Kong, Chew and Stratton, plus Goos–Hänchen, Johnson & Christy (noble-metal optical constants), Hale & Querry (water), Kaatze (water permittivity), Zhu et al. (frustrated TIR), Brewster (1815) and the JCGM GUM.
 
-## Contributors
 
-| Name | SAP ID |
-|------|--------|
-| Samarth Patel | 590031884 |
-| Daksh Negi | 590031427 |
-| Anand Thosar | 590038810 |
-
-**Project Guide:** Prof. Gagan Anand
