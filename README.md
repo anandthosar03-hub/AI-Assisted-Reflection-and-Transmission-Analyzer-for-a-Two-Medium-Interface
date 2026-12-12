@@ -1,1268 +1,244 @@
-# AI-Assisted-Reflection-and-Transmission-Analyzer-for-a-Two-Medium-Interface
+# AI-Assisted Reflection and Transmission Analyzer for a Two-Medium Interface
 
-A browser-based **postgraduate computational electromagnetics simulator** for studying electromagnetic-wave reflection, transmission, power flow, special-angle phenomena, lossy media, numerical validation, uncertainty, and auditable AI-assisted interpretation at a planar interface between two homogeneous isotropic media.
+A single-file, browser-based simulator for a time-harmonic plane wave meeting a planar interface between two homogeneous, isotropic media. It computes Fresnel coefficients, power reflectance and transmittance from the Poynting vector, detects special angles, handles lossy media, and checks any AI-generated commentary against the physics engine.
 
-The project combines **Maxwell boundary conditions, complex Snell's law, TE/TM Fresnel coefficients, explicit Poynting-vector power calculations, deterministic angular sweeps, special-angle detection, validation, sensitivity analysis, uncertainty propagation, and an AI-verification workflow** in a single self-contained HTML application.
+> MSc / postgraduate computational electromagnetics project.
 
-> **Core Design Principle:** All physics calculations are deterministic and equation-driven. The AI-assisted layer is used only for parsing and interpretation; quantitative claims are independently checked against the numerical electromagnetic model.
-
----
-
-## 📑 Table of Contents
-
-- [Project Overview](#-project-overview)
-- [Research Motivation](#-research-motivation)
-- [Research Question](#-research-question)
-- [Key Features](#-key-features)
-- [Scientific Model](#-scientific-model)
-- [Mathematical Foundation](#-mathematical-foundation)
-- [Fresnel Equations](#-fresnel-equations)
-- [Power and Energy Flow](#-power-and-energy-flow)
-- [Special-Angle Physics](#-special-angle-physics)
-- [Numerical Architecture](#-numerical-architecture)
-- [Simulator Modules](#-simulator-modules)
-- [Built-in Presets](#-built-in-presets)
-- [Installation and Usage](#-installation-and-usage)
-- [Inputs](#-inputs)
-- [Outputs and Visualizations](#-outputs-and-visualizations)
-- [Validation](#-validation-and-error-analysis)
-- [Sensitivity and Uncertainty](#-sensitivity-and-uncertainty)
-- [AI-Assisted Interpretation](#-ai-assisted-interpretation)
-- [Audit Trail](#-audit-trail)
-- [Real-Life Applications](#-real-life-applications)
-- [Data Export](#-data-export)
-- [Technology Stack](#-technology-stack)
-- [Project Structure](#-project-structure)
-- [Assumptions and Limitations](#-assumptions-and-limitations)
-- [Contributors](#-contributors)
-- [References](#-references)
+**File:** `Reflection_Transmission_Analyzer_Reference_Tab_Switch.html`
 
 ---
 
-# 🔬 Project Overview
+## Table of contents
 
-The **AI-Assisted Reflection and Transmission Analyzer for a Two-Medium Interface** is an interactive computational electromagnetics simulator designed to analyze a time-harmonic electromagnetic plane wave incident on a planar boundary separating two media.
+1. [Overview](#overview)
+2. [Features](#features)
+3. [Quick start](#quick-start)
+4. [Using the simulator](#using-the-simulator)
+5. [Tab guide](#tab-guide)
+6. [Input parameters](#input-parameters)
+7. [Built-in presets](#built-in-presets)
+8. [Physics and numerical method](#physics-and-numerical-method)
+9. [AI interpretation and verification](#ai-interpretation-and-verification)
+10. [Validation benchmarks](#validation-benchmarks)
+11. [Exports](#exports)
+12. [Assumptions and limitations](#assumptions-and-limitations)
+13. [Project structure](#project-structure)
+14. [Dependencies](#dependencies)
+15. [References](#references)
+16. [Contributors](#contributors)
 
-The simulator supports:
+---
 
-- Lossless dielectric media
-- Lossy dielectric media
-- Conducting media
-- Magnetic media
-- TE (s) polarization
-- TM (p) polarization
-- Complex Fresnel coefficients
-- Power reflectance and transmittance
-- Brewster-angle phenomena
-- Critical-angle detection
-- Total internal reflection
-- Evanescent waves
-- Impedance matching
-- Poynting-vector energy verification
-- Sensitivity analysis
-- Uncertainty propagation
-- Numerical validation
-- AI-assisted interpretation
-- Deterministic AI claim verification
+## Overview
 
-The interface is located at
+**Research gap.** Standard Fresnel tools usually plot TE/TM reflection and transmission separately from energy-flow verification. They also tend to say little about lossy media, complex Fresnel coefficients, special incidence angles, evanescent fields and Poynting-vector continuity.
 
-\[
-z=0
-\]
+**Research question.** Can an auditable AI-assisted numerical workflow accurately determine and interpret reflection, transmission and energy flow at lossless and lossy two-medium interfaces, correctly identify special-angle phenomena, and distinguish field coefficients from power coefficients?
 
-with:
+**Central principle.** Physics is deterministic and equation-driven. AI only assists with parsing, classification and interpretation, and every quantitative AI claim is independently re-checked against the coded model.
 
-```text
-                 Medium 2
-                  z > 0
-                    ↑
-                    │      Transmitted Wave
-                    │     /
-                    │    /
-────────────────────┼────────────────────
-                   /│       z = 0
-                  / │
-       Incident  /  │  Reflected
-          Wave  /   │  Wave
-                Medium 1
-                  z < 0
+The analysis chain is:
+
+```
+User inputs → Material model → Wave geometry → Fresnel equations
+→ Complex field coefficients → Poynting power → Angular sweep
+→ Special angles → Energy verification → Error / sensitivity / uncertainty
+→ AI interpretation → Numerical AI verification → Literature comparison
+→ Auditable conclusion
 ```
 
-The plane of incidence is the **xz-plane**, and the tangential component of the wave vector is conserved across the interface.
-
----
-
-# 🎯 Research Motivation
-
-Standard Fresnel-equation simulators often calculate reflection and transmission coefficients without integrating the complete electromagnetic energy-flow problem.
-
-Common limitations include:
-
-- treating transmission as simply `|t|²`;
-- limited treatment of complex Fresnel coefficients;
-- incomplete support for lossy media;
-- forcing Snell's law to use real angles;
-- limited treatment of evanescent waves;
-- lack of numerical error analysis;
-- lack of uncertainty analysis;
-- no verification of AI-generated physical interpretations.
-
-This project addresses these limitations by creating an integrated and auditable workflow:
-
-```text
-User Inputs
-    ↓
-Material Model
-    ↓
-Wave Geometry
-    ↓
-Complex Snell's Law
-    ↓
-TE/TM Fresnel Engine
-    ↓
-Complex Field Coefficients
-    ↓
-Poynting Power Calculation
-    ↓
-Angular Sweep
-    ↓
-Special-Angle Detection
-    ↓
-Energy Verification
-    ↓
-Validation / Error Analysis
-    ↓
-Sensitivity / Uncertainty
-    ↓
-AI-Assisted Interpretation
-    ↓
-Numerical AI Verification
-    ↓
-Audit Trail
-    ↓
-Results and Conclusions
-```
-
----
-
-# ❓ Research Question
-
-> **Can an auditable AI-assisted numerical workflow accurately determine and interpret electromagnetic reflection, transmission and energy flow at lossless and lossy two-medium interfaces while correctly identifying special-angle phenomena and distinguishing field coefficients from power coefficients?**
-
----
-
-# ✨ Key Features
-
-## Electromagnetic Physics Engine
-
-- Complex-valued electromagnetic calculations
-- Lossless and lossy materials
-- Conducting materials
-- Magnetic materials
-- Complex permittivity
-- Complex refractive index
-- Complex intrinsic impedance
-- TE Fresnel coefficients
-- TM Fresnel coefficients
-- Conserved tangential wave number
-- Passive radiation-condition branch selection
-
-## Energy Analysis
-
-- Explicit electric-field vectors
-- Explicit magnetic-field vectors
-- Time-averaged Poynting vector
-- Incident power
-- Reflected power
-- Transmitted power
-- Power reflectance `R`
-- Power transmittance `T`
-- Energy-conservation residuals
-- Boundary-condition residuals
-
-## Angular Analysis
-
-- Deterministic incidence-angle sweep
-- Adjustable angular resolution
-- Reflection magnitude
-- Reflection phase
-- Reflectance
-- Transmittance
-- Energy balance
-- Complex reflection coefficient
-- TE vs TM comparison
-- Lossless vs lossy comparison
-
-## Special-Angle Detection
-
-- TM Brewster angle
-- Generalized Brewster conditions
-- Magnetic TE Brewster behavior
-- Pseudo-Brewster angle
-- Critical angle
-- Total internal reflection
-- Evanescent fields
-- Impedance matching
-
-## Numerical Analysis
-
-- Independent validation formulas
-- Benchmark tests
-- Error analysis
-- Angular convergence analysis
-- Configurable numerical tolerances
-
-## Sensitivity and Uncertainty
-
-- ±1% perturbation
-- ±5% perturbation
-- ±10% perturbation
-- Tornado sensitivity visualization
-- Parameter sweep overlays
-- First-order uncertainty propagation
-- Finite-difference derivatives
-
-## AI-Assisted Scientific Interpretation
-
-- Local rule-based field parser
-- Local interpretation generator
-- External AI response verification
-- Numerical claim checking
-- AI correction records
-- Transparent audit trail
-
----
-
-# ⚛️ Scientific Model
-
-The simulator uses the engineering phasor convention
-
-\[
-e^{+j\omega t}
-\]
-
-with plane-wave spatial dependence
-
-\[
-e^{-j\mathbf{k}\cdot\mathbf{r}}.
-\]
-
-For a homogeneous isotropic medium,
-
-\[
-\varepsilon=\varepsilon_0\varepsilon_r
-\]
-
-and
-
-\[
-\mu=\mu_0\mu_r.
-\]
-
-For conducting media, the complex permittivity is
-
-\[
-\varepsilon_c
-=
-\varepsilon-j\frac{\sigma}{\omega}.
-\]
-
-The loss tangent is
-
-\[
-\tan\delta
-=
-\frac{\sigma}{\omega\varepsilon}.
-\]
-
----
-
-# 📐 Mathematical Foundation
-
-## Maxwell's Equations
-
-For time-harmonic fields,
-
-\[
-\nabla\times\mathbf{E}
-=
--j\omega\mu\mathbf{H}
-\]
-
-and
-
-\[
-\nabla\times\mathbf{H}
-=
-(\sigma+j\omega\varepsilon)\mathbf{E}.
-\]
-
-Using complex permittivity,
-
-\[
-\nabla\times\mathbf{H}
-=
-j\omega\varepsilon_c\mathbf{E}.
-\]
-
----
-
-## Complex Refractive Index
-
-The simulator evaluates
-
-\[
-\tilde n
-=
-\sqrt{\mu_r\varepsilon_{rc}}
-=
-n'-j\kappa.
-\]
-
-The wave number is
-
-\[
-k=k_0\tilde n
-=
-\beta-j\alpha.
-\]
-
-Here:
-
-- \(\alpha\) = attenuation constant
-- \(\beta\) = phase constant
-- \(\kappa\) = extinction coefficient
-
----
-
-## Complex Intrinsic Impedance
-
-For a lossy medium,
-
-\[
-\eta
-=
-\sqrt{
-\frac{j\omega\mu}
-{\sigma+j\omega\varepsilon}
-}.
-\]
-
-Equivalently,
-
-\[
-\eta
-=
-\eta_0
-\sqrt{
-\frac{\mu_r}
-{\varepsilon_{rc}}
-}.
-\]
-
-For a lossless medium,
-
-\[
-\eta
-=
-\sqrt{
-\frac{\mu}{\varepsilon}
-}.
-\]
-
----
-
-## Complex Snell's Law
-
-The tangential wave number is conserved:
-
-\[
-k_x
-=
-k_1\sin\theta_i
-=
-k_2\sin\theta_t.
-\]
-
-Instead of forcing \(\theta_t\) to remain real, the simulator evaluates
-
-\[
-\tilde k_x
-=
-\tilde n_1\sin\theta_i
-\]
-
-and
-
-\[
-\tilde k_{z1}
-=
-\sqrt{
-\tilde n_1^2-\tilde k_x^2
-},
-\]
-
-\[
-\tilde k_{z2}
-=
-\sqrt{
-\tilde n_2^2-\tilde k_x^2
-}.
-\]
-
-This supports:
-
-- propagating transmitted waves;
-- lossy inhomogeneous waves;
-- total internal reflection;
-- evanescent fields.
-
----
-
-# 📡 Fresnel Equations
-
-## TE Polarization
-
-For TE or s-polarized waves,
-
-\[
-r_{TE}
-=
-\frac{
-k_{z1}/\mu_1-k_{z2}/\mu_2
-}{
-k_{z1}/\mu_1+k_{z2}/\mu_2
-}.
-\]
-
-The transmission coefficient is
-
-\[
-t_{TE}
-=
-\frac{
-2k_{z1}/\mu_1
-}{
-k_{z1}/\mu_1+k_{z2}/\mu_2
-}.
-\]
-
----
-
-## TM Polarization
-
-For TM or p-polarized waves,
-
-\[
-r_{TM}
-=
-\frac{
-k_{z1}/\varepsilon_{c1}
--
-k_{z2}/\varepsilon_{c2}
-}{
-k_{z1}/\varepsilon_{c1}
-+
-k_{z2}/\varepsilon_{c2}
-}.
-\]
-
-The program also calculates the appropriate electric- and magnetic-field transmission amplitudes required for rigorous power calculations.
-
----
-
-# ⚡ Power and Energy Flow
-
-The time-averaged Poynting vector is
-
-\[
-\langle\mathbf{S}\rangle
-=
-\frac{1}{2}
-\operatorname{Re}
-\left(
-\mathbf{E}
-\times
-\mathbf{H}^{*}
-\right).
-\]
-
-The simulator defines
-
-\[
-R
-=
-\frac{
--\langle S_z\rangle_{\mathrm{ref}}
-}{
-\langle S_z\rangle_{\mathrm{inc}}
-}
-\]
-
-and
-
-\[
-T
-=
-\frac{
-\langle S_z\rangle_{\mathrm{trans}}
-}{
-\langle S_z\rangle_{\mathrm{inc}}
-}.
-\]
-
-A central point demonstrated by the simulator is
-
-\[
-\boxed{T\neq |t|^2}
-\]
-
-in general.
-
-Field transmission amplitude and transmitted electromagnetic power are different quantities.
-
----
-
-# 📐 Special-Angle Physics
-
-## Brewster Angle
-
-For ordinary lossless non-magnetic media,
-
-\[
-\tan\theta_B
-=
-\frac{n_2}{n_1}.
-\]
-
-At the TM Brewster angle,
-
-\[
-R_{TM}\rightarrow0.
-\]
-
-The simulator also supports generalized Brewster behavior for magnetic media.
-
----
-
-## Pseudo-Brewster Angle
-
-For absorbing media, the reflection coefficient generally does not reach exactly zero.
-
-The simulator therefore searches for the minimum of
-
-\[
-R_{TM}(\theta)
-\]
-
-and reports the corresponding **pseudo-Brewster angle**.
-
----
-
-## Critical Angle
-
-For lossless media with
-
-\[
-n_1>n_2,
-\]
-
-the critical angle is
-
-\[
-\sin\theta_c
-=
-\frac{n_2}{n_1}.
-\]
-
----
-
-## Total Internal Reflection
-
-When
-
-\[
-\theta_i>\theta_c,
-\]
-
-the transmitted field becomes evanescent.
-
-For ideal lossless TIR,
-
-\[
-R=1
-\]
-
-while the transmitted field still penetrates into the second medium.
-
-The normal time-averaged transmitted power becomes
-
-\[
-\langle S_z\rangle=0.
-\]
-
----
-
-# 🧮 Numerical Architecture
-
-The JavaScript implementation is divided internally into scientific modules:
-
-| Module | Function |
-|---|---|
-| Module 0 | Constants and complex arithmetic |
-| Module 1 | Material model |
-| Module 2 | Wave geometry |
-| Module 3 | Fresnel engine |
-| Module 4 | Poynting/power engine |
-| Module 5 | Single-angle analysis |
-| Module 6 | Angular sweep |
-| Module 7 | Special-angle detection |
-| Module 8 | Independent reference equations |
-| Module 9 | Scientific presets |
-| Module 10 | Validation |
-| Module 11 | Convergence analysis |
-| Module 12 | Sensitivity and uncertainty |
-| Module 13 | Local AI interpretation |
-| Module 14 | AI claim verification |
-| Module 15 | Audit layer |
-
-The numerical implementation includes:
-
-- overflow-safe complex division;
-- cancellation-resistant complex square roots;
-- passive branch selection;
-- deterministic angular grids;
-- interpolation of special angles;
-- continuous minimization;
-- independent validation routes.
-
----
-
-# 🖥️ Simulator Modules
-
-The user interface contains **16 main tabs**:
-
-| # | Module | Purpose |
-|---:|---|---|
-| 1 | Project Overview | Research motivation and workflow |
-| 2 | Theory | Mathematical and electromagnetic foundations |
-| 3 | Literature Review | Scientific background and research gap |
-| 4 | Interface Simulator | Single-angle electromagnetic analysis |
-| 5 | Angular Sweep | Angle-dependent TE/TM behavior |
-| 6 | Special Angles | Brewster, critical angle and TIR |
-| 7 | Lossy Media | Conductivity, attenuation and absorption |
-| 8 | Energy Verification | Poynting-vector verification |
-| 9 | Sensitivity & Uncertainty | Robustness and uncertainty analysis |
-| 10 | AI Interpretation | AI-assisted interpretation and verification |
-| 11 | Validation & Error | Benchmark and convergence testing |
-| 12 | Results & Conclusions | Computed project results |
-| 13 | Real-Life Applications | Interactive application demonstrations |
-| 14 | Project Contributors | Contributors and guide |
-| 15 | Audit Trail | Reproducibility records |
-| 16 | References | Scientific bibliography |
-
----
-
-# 🧪 Built-in Presets
-
-The simulator includes multiple scientific test cases:
-
-| Preset | Phenomenon |
-|---|---|
-| Air → Glass | Standard dielectric Fresnel reflection |
-| Glass → Air | Critical angle and TIR |
-| Air → Water — Optical | Optical dielectric behavior |
-| Air → Water — 2.45 GHz | Microwave lossy dielectric |
-| Air → Lossy Dielectric | Conductive dielectric behavior |
-| Air → Copper — 10 GHz | Good-conductor reflection |
-| Dielectric → Dielectric | Dielectric interface |
-| Air → Magneto-dielectric | Magnetic Brewster phenomena |
-| Air → Impedance-Matched Medium | Zero normal-incidence reflection |
-
----
-
-# 🚀 Installation and Usage
-
-## 1. Clone the Repository
-
-```bash
-git clone YOUR_REPOSITORY_URL
-```
-
-Enter the project directory:
-
-```bash
-cd YOUR_REPOSITORY_NAME
-```
-
----
-
-## 2. Run Directly
-
-Open:
-
-```text
-Reflection_Transmission_Analyzer_Reference_Tab_Switch.html
-```
-
-using a modern browser.
-
-Recommended browsers:
-
-- Google Chrome
-- Microsoft Edge
-- Mozilla Firefox
-- Safari
-
----
-
-## 3. Optional Local Server
-
-You can also start a local server using Python:
-
-```bash
-python -m http.server 8000
-```
-
-Then open:
-
-```text
-http://localhost:8000/
-```
-
----
-
-# 🎛️ Inputs
-
-## Incident Wave
-
-- Electric-field amplitude \(E_0\)
-- Frequency
-- Frequency unit
-- Incidence angle
-- Polarization
-
-## Medium 1
-
-- Relative permittivity \(\varepsilon_{r1}\)
-- Relative permeability \(\mu_{r1}\)
-- Conductivity \(\sigma_1\)
-
-## Medium 2
-
-- Relative permittivity \(\varepsilon_{r2}\)
-- Relative permeability \(\mu_{r2}\)
-- Conductivity \(\sigma_2\)
-
-## Numerical Controls
-
-- Angular sweep resolution
-- Phase units
-- Wrapped/unwrapped phase
-- Energy tolerance
-- Zero-reflection tolerance
-- Impedance-matching tolerance
-- Validation tolerance
-- AI verification tolerances
-
----
-
-# 📊 Outputs and Visualizations
-
-The simulator calculates and displays:
-
-- \(r_{TE}\)
-- \(r_{TM}\)
-- transmission coefficients
-- \(|r|\)
-- reflection phase
-- reflectance \(R\)
-- transmittance \(T\)
-- \(R+T\)
-- incident Poynting flux
-- reflected Poynting flux
-- transmitted Poynting flux
-- complex refractive index
-- complex intrinsic impedance
-- attenuation constant
-- phase constant
-- wavelength
-- skin depth
-- loss tangent
-- boundary-condition residual
-- energy residual
-- special angles
-- evanescent penetration
-- sensitivity
-- uncertainty
-- validation error
-
-The angular sweep contains plots for:
-
-1. Reflection coefficient magnitude
-2. Reflection phase
-3. Power reflectance
-4. Power transmittance
-5. Energy conservation
-6. Complex reflection coefficient
-
----
-
-# ✅ Validation and Error Analysis
-
-The simulator uses independent calculations to validate the main numerical engine.
-
-Validation routes include:
-
-- textbook Fresnel formulas;
-- analytical Brewster-angle equations;
-- analytical critical-angle equations;
-- independent attenuation calculations;
-- closed-form \(\alpha\) and \(\beta\);
-- conductor approximations;
-- benchmark test cases.
-
-The project target is
-
-\[
-\boxed{\text{Relative Error}<1\%}
-\]
-
-where an appropriate independent analytical or numerical reference exists.
-
----
-
-# 📈 Sensitivity and Uncertainty
-
-## Sensitivity Analysis
-
-Available perturbations:
-
-```text
-±1%
-±5%
-±10%
-```
-
-The simulator evaluates how changes in input parameters affect the selected output.
-
----
-
-## Uncertainty Propagation
-
-The first-order uncertainty model is
-
-\[
-u_c^2(Q)
-=
-\sum_i
-\left(
-\frac{\partial Q}
-{\partial x_i}
-\right)^2
-u^2(x_i).
-\]
-
-Central finite differences are used to estimate the derivatives.
-
-The implemented model assumes uncorrelated inputs.
-
----
-
-# 🤖 AI-Assisted Interpretation
-
-The project contains an AI-style interpretation workflow while keeping the numerical physics deterministic.
-
-## Local Field Parser
-
-The simulator can parse expressions such as:
-
-```text
-Ey = 10 cos(ωt - kz) V/m
-```
-
-and common phasor expressions.
-
----
-
-## Local Interpretation Engine
-
-The built-in interpretation engine is:
-
-> **deterministic and rule-based**
-
-It is **not a trained machine-learning model**.
-
----
-
-## External AI Verification
-
-Users can paste interpretations generated by systems such as:
-
-```text
-ChatGPT
-Claude
-Gemini
-Other LLMs
-```
-
-The simulator then independently checks quantitative statements against its electromagnetic engine.
-
-Examples include claims about:
-
-- Brewster angle;
-- critical angle;
-- reflectance;
-- transmittance;
-- zero reflection;
-- energy conservation.
-
-This creates the architecture:
-
-```text
-AI Interpretation
-        ↓
-Extract Quantitative Claims
-        ↓
-Deterministic EM Solver
-        ↓
-Numerical Comparison
-        ↓
-VERIFIED / WARNING / FAILED
-        ↓
-Correction Record
-```
-
----
-
-# 📜 Audit Trail
-
-The simulator records:
-
-- analysis runs;
-- prompts;
-- AI responses;
-- numerical verification;
-- corrections;
-- citations;
-- assumptions;
-- ethics/transparency information.
-
-Audit information can be exported as:
-
-```text
-JSON
-CSV
-```
-
-This supports reproducibility and scientific transparency.
-
----
-
-# 🌍 Real-Life Applications
-
-The project connects Fresnel-interface physics to practical applications.
-
-## Optical Fiber Communication
-
-Demonstrates:
-
-- total internal reflection;
-- core/cladding refractive indices;
-- critical angle;
-- numerical aperture;
-- evanescent penetration.
-
-## Anti-Reflective Coatings
-
-Demonstrates:
-
-- destructive interference;
-- quarter-wave layers;
-- wavelength dependence;
-- angle dependence;
-- TE/TM differences.
-
-## Polarized Sunglasses
-
-Demonstrates:
-
-- Brewster-angle reflection;
-- polarization of glare;
-- TE/TM reflected components;
-- polarization filtering.
-
-The application section also connects reflection/transmission physics to sensing, communications, imaging, and other electromagnetic technologies.
-
----
-
-# 💾 Data Export
-
-The simulator can export:
-
-| Data | Format |
-|---|---|
-| Current simulation results | CSV |
-| Angular sweep | CSV |
-| Validation results | CSV |
-| Audit trail | JSON |
-| Audit trail | CSV |
-
-Exported data can be analyzed using:
-
-- Python
-- MATLAB
-- Excel
-- Origin
-- R
-- GNU Octave
-
----
-
-# 🛠️ Technology Stack
-
-## Frontend
-
-```text
-HTML5
-CSS3
-Vanilla JavaScript
-```
-
-## Scientific Visualization
-
-```text
-Plotly.js
-MathJax 3
-Built-in SVG fallback
-```
-
-## Backend
-
-```text
-None
-```
-
-All calculations are performed locally inside the browser.
-
-## External AI API
-
-```text
-Not required
-```
-
----
-
-# 📁 Project Structure
-
-```text
-AI-Assisted-Reflection-Transmission-Analyzer/
-│
-├── Reflection_Transmission_Analyzer_Reference_Tab_Switch.html
-│
-├── README.md
-└── LICENSE
-```
-
-The single HTML application contains:
-
-```text
-User Interface
-│
-├── CSS Styling
-│
-├── Complex Arithmetic
-│
-├── Material Model
-│
-├── Wave Geometry
-│
-├── Fresnel Engine
-│
-├── Poynting Engine
-│
-├── Angular Sweep
-│
-├── Special-Angle Detection
-│
-├── Lossy-Media Analysis
-│
-├── Energy Verification
-│
-├── Validation
-│
-├── Convergence Analysis
-│
-├── Sensitivity Analysis
-│
-├── Uncertainty Propagation
-│
-├── AI Parser
-│
-├── AI Interpretation
-│
-├── AI Claim Verification
-│
-├── Audit Trail
-│
-└── Real-Life Applications
-```
-
----
-
-# ⚠️ Assumptions and Limitations
-
-The core electromagnetic model assumes:
-
-- planar interface;
-- homogeneous media;
-- isotropic media;
-- linear electromagnetic response;
-- time-harmonic fields;
-- scalar \(\varepsilon_r\);
-- scalar \(\mu_r\);
-- scalar conductivity;
-- no automatic material-dispersion model.
-
-### Important Limitations
-
-**Material dispersion:** Material parameters must be selected appropriately for the operating frequency.
-
-**Single-interface model:** The primary Fresnel solver analyzes one interface. General multilayer systems require transfer-matrix or equivalent techniques.
-
-**Optical metals:** Real optical-metal modeling should use experimentally measured complex optical constants rather than extrapolating DC conductivity.
-
-**Optical fibers:** The TIR model demonstrates ray/interface physics; rigorous fibers require waveguide modal analysis.
-
-**AI layer:** The local interpretation system is rule-based rather than a trained AI model.
-
-**Uncertainty:** First-order propagation may be insufficient for strongly nonlinear or correlated uncertainties.
-
----
-
-# 🎓 Educational and Research Value
-
-The simulator can support teaching and research in:
-
-- Electrodynamics
-- Electromagnetic Theory
-- Optics
-- Microwave Engineering
-- RF Engineering
-- Computational Physics
-- Numerical Methods
-- Scientific Computing
-- Measurement Uncertainty
-- AI-Assisted Scientific Workflows
-
-The simulator particularly demonstrates why common assumptions can fail:
-
-```text
-T ≠ |t|² in general
-
-Complex media require complex propagation constants.
-
-Snell's law cannot always be restricted to real angles.
-
-Evanescent fields can exist without normal transmitted power.
-
-Brewster behavior changes in lossy and magnetic media.
-
-Energy conservation should be verified through Poynting flux.
-
-AI-generated scientific claims require independent verification.
-```
-
----
-
-# 👥 Contributors
-
-## Project Contributors
-
-### Samarth Patel
-
-**SAP ID:** `590031884`
-
-### Daksh Negi
-
-**SAP ID:** `590031427`
-
-### Anand Thosar
-
-**SAP ID:** `590038810`
-
----
-
-## 🎓 Project Guide
-
-### Prof. Gagan Anand
-
----
-
-# 📚 References
-
-The simulator includes a complete IEEE-style bibliography.
-
-Major references include:
-
-1. D. J. Griffiths, *Introduction to Electrodynamics*, 4th ed.
-2. J. D. Jackson, *Classical Electrodynamics*, 3rd ed.
-3. M. Born and E. Wolf, *Principles of Optics*, 7th ed.
-4. D. K. Cheng, *Field and Wave Electromagnetics*, 2nd ed.
-5. M. N. O. Sadiku, *Elements of Electromagnetics*, 7th ed.
-6. C. A. Balanis, *Advanced Engineering Electromagnetics*, 2nd ed.
-7. W. H. Hayt Jr. and J. A. Buck, *Engineering Electromagnetics*, 8th ed.
-8. S. Ramo, J. R. Whinnery, and T. Van Duzer, *Fields and Waves in Communication Electronics*, 3rd ed.
-9. E. Hecht, *Optics*, 5th ed.
-10. J. A. Kong, *Electromagnetic Wave Theory*.
-11. W. C. Chew, *Waves and Fields in Inhomogeneous Media*.
-12. J. A. Stratton, *Electromagnetic Theory*.
-13. F. Goos and H. Hänchen, work on total reflection.
-14. P. B. Johnson and R. W. Christy, optical constants of noble metals.
-15. G. M. Hale and M. R. Querry, optical constants of water.
-16. U. Kaatze, complex permittivity of water.
-17. S. Zhu et al., frustrated total internal reflection.
-18. D. Brewster, polarization by reflection.
-19. JCGM 100:2008, *Guide to the Expression of Uncertainty in Measurement*.
-
-For full bibliographic information and links, open the **References** tab of the simulator.
-
----
-
-# 📝 Suggested Citation
-
-```text
-AI-Assisted Reflection and Transmission Analyzer for a Two-Medium Interface.
-Computational Electromagnetics Simulation Project.
-
-Contributors:
-Samarth Patel
-Daksh Negi
-Anand Thosar
-
-Project Guide:
-Prof. Gagan Anand
-```
-
----
-
-# 📄 License
-
-No software license was specified in the original simulation.
-
-Before publishing the repository for public reuse, add an appropriate `LICENSE` file.
-
-Common options include:
-
-- MIT License
-- Apache License 2.0
-- GNU GPL v3
-
----
-
-# ⭐ Acknowledgment
-
-This project integrates **classical electromagnetic theory, numerical computation, scientific visualization, validation, uncertainty analysis, and auditable AI-assisted interpretation** into a single interactive environment for studying electromagnetic reflection and transmission at two-medium interfaces.
-
-If this project is useful for your research, coursework, teaching, or scientific demonstrations, consider giving the repository a ⭐.
+## Features
+
+- **Fresnel engine** for TE (s) and TM (p) polarisation, including magnetic media (μᵣ ≠ 1) and complex (lossy/conducting) media, with complex Snell's law and no forced real angles.
+- **Power engine:** R and T come from explicit field vectors and ½ Re(**E** × **H**\*), not from |t|² by assumption.
+- **Angular sweep** from 0° to <90° with selectable resolution (1° down to 0.01°) and wrapped or unwrapped phase display.
+- **Automatic special-angle detection:** Brewster (TM or TE), pseudo-Brewster for lossy media, critical angle, total internal reflection, evanescent fields and impedance matching.
+- **Energy verification:** |R+T−1| and Poynting-continuity residuals at every angle.
+- **Lossy-media analysis:** complex permittivity ε − jσ/ω, effect of σ₂, decay depth and volumetric absorption.
+- **Sensitivity and uncertainty:** one-at-a-time perturbation (±1, ±5, ±10 %) and GUM-style deterministic finite-difference uncertainty propagation.
+- **Validation suite** of 8 benchmark interfaces plus a grid-convergence study.
+- **AI layer** with a local rule-based field parser and plot interpreter, plus a claim verifier for text pasted from any external AI.
+- **Audit trail** of runs, prompts, AI responses, verifications, corrections, citations, assumptions and ethics, exportable as JSON or CSV.
+- **Real-life applications** explorer (optical fibres, anti-reflective coatings, polarised sunglasses).
+- Light/dark theme and 16 navigable tabs.
+
+## Quick start
+
+No build step, server or installation is needed.
+
+1. Download `Reflection_Transmission_Analyzer_Reference_Tab_Switch.html`.
+2. Open it in a modern browser (Chrome, Edge, Firefox or Safari).
+3. Choose a preset in the left panel and click **▶ Run Analysis**.
+
+**Internet access** is only needed for MathJax (equation rendering) and Plotly.js (interactive plots). Without them, every calculation still works and plots fall back to a built-in SVG renderer. No external AI service is contacted.
+
+## Using the simulator
+
+1. Choose a **preset** or enter material parameters in the left panel.
+2. Inspect the selected angle in **Interface Simulator**, the full sweep in **Angular Sweep**, and markers in **Special Angles**.
+3. Check energy flow in **Energy Verification** and robustness in **Sensitivity & Uncertainty**.
+4. Generate or paste an interpretation in **AI Interpretation**. Every quantitative claim is verified and logged in the **Audit Trail**.
+5. Benchmarks and convergence are in **Validation & Error**. The results-based conclusion is generated automatically in **Results & Conclusions**.
+
+## Tab guide
+
+| # | Tab | What it contains |
+|---|-----|------------------|
+| 1 | Project Overview | Motivation, research gap and question, workflow, live status of the current configuration |
+| 2 | Theory | Phasors, boundary conditions, material model, Snell's law, Fresnel equations, field vs. power coefficients, Brewster, critical angle, impedance matching, numerical methods |
+| 3 | Literature Review | Background survey with a topic-coverage matrix |
+| 4 | Interface Simulator | Results at the selected angle, media and wave geometry, physical interpretation |
+| 5 | Angular Sweep | R, T, |r|, |t| and phase versus θᵢ, plus TE-vs-TM and lossless-vs-lossy comparison modes |
+| 6 | Special Angles | Detected Brewster / pseudo-Brewster / critical angles with plots and the evanescent-field card |
+| 7 | Lossy Media | Complex material parameters, boundary reflection vs. absorption, effect of σ₂ |
+| 8 | Energy Verification | Poynting-vector verification and conservation residuals |
+| 9 | Sensitivity & Uncertainty | Perturbation analysis and uncertainty propagation |
+| 10 | AI Interpretation | Field-expression parser, plot interpretation, pasted-text verification |
+| 11 | Validation & Error | Benchmark dashboard, convergence analysis, three distinct error sources |
+| 12 | Results & Conclusions | Test cases, literature comparison, discussion and generated conclusion |
+| 13 | Real-Life Applications | Interactive application demos |
+| 14 | Project Contributors | Team and guide |
+| 15 | Audit Trail | Full record of analysis, AI use and corrections |
+| 16 | References | IEEE-style bibliography (19 entries) |
+
+## Input parameters
+
+| Group | Parameter | Notes |
+|-------|-----------|-------|
+| Source | **E₀** (V/m) | Incident amplitude. R and T are independent of E₀ (linear media); it only scales absolute fields |
+| Source | **Frequency f** | Hz to THz. Matters only when a medium is conducting (through ε_c = ε − jσ/ω) |
+| Source | **θᵢ** (°) | Angle from the interface normal, 0° ≤ θᵢ < 90°, with slider |
+| Source | **Polarisation** | TE (s), TM (p) or both |
+| Medium 1 / 2 | **εᵣ, μᵣ, σ** | Relative permittivity and permeability (must be > 0) and conductivity (S/m) |
+| Numerics | **Δθ sweep** | 1, 0.5, 0.1 (default), 0.05 or 0.01° |
+| Numerics | **Phase unit / display** | Degrees or radians; wrapped or unwrapped |
+| Tolerances | Energy/Poynting, zero-reflection, impedance match, validation (relative, default 1 %), AI-claim angle, AI-claim R/T value, AI "R = 0" claim | All user-adjustable |
+
+Hover the **i** icons in the app for per-field help. **Reset to Default** restores the initial state.
+
+## Built-in presets
+
+Each preset fills every input, and its note states which values are measured, representative or assumed.
+
+| Preset | Frequency | Notes |
+|--------|-----------|-------|
+| Air → Glass (n = 1.50) | 509 THz | Representative crown glass, dispersion neglected |
+| Glass → Air | 509 THz | Genuine critical angle and ideal lossless TIR |
+| Air → Water (optical) | 509 THz | n ≈ 1.333 at 589 nm |
+| Air → Water (microwave) | 2.45 GHz | ε′ ≈ 77, σ_eff ≈ 1.36 S/m, valid only near 2.45 GHz |
+| Air → Lossy dielectric | 1 GHz | Assumed εᵣ = 10, σ = 0.5 S/m (hypothetical) |
+| Air → Copper | 10 GHz | σ ≈ 5.8×10⁷ S/m, microwave regime only |
+| Dielectric → Dielectric | 1 GHz | εᵣ 4 → 2.25 |
+| Air → Magneto-dielectric | 1 GHz | εᵣ = 2, μᵣ = 3, shows a TE Brewster angle |
+| Air → Impedance-matched | 1 GHz | εᵣ = μᵣ = 4, zero reflection at normal incidence only |
+
+A **Custom** option appears once you edit any value.
+
+## Physics and numerical method
+
+- **Convention:** phasors e^{+jωt}, fields vary as e^{−jk·r}, plane of incidence is the xz-plane.
+- **Boundary conditions:** tangential **E** and **H** continuous at z = 0 (no surface charge or current).
+- **Material model:** complex permittivity ε_c = ε − jσ/ω, real μ.
+- **Phase matching:** k_x is conserved, which gives complex Snell's law. The square-root branch is chosen so that Im(k_z) ≤ 0 (passivity condition).
+- **Fresnel coefficients:** TE and TM forms using intrinsic impedance, valid for magnetic and lossy media.
+- **Power coefficients:** R and T from time-averaged normal Poynting flux of the separately identified incident, reflected and transmitted waves. In lossy media, R + T ≠ 1 can be physical (absorption), so boundary reflection, interface transmission and volumetric absorption are shown separately.
+- **Special angles:** detected on the sweep and refined by local search or interpolation, with explicit tolerances.
+- **Uncertainty:** first-order, deterministic finite-difference propagation in the spirit of the GUM (JCGM 100:2008).
+
+## AI interpretation and verification
+
+No AI output is ever used as a numerical source. The layer has three parts:
+
+1. **Incident-field parser** reads expressions such as `E = 5 ŷ exp(-j(10.479x + 18.151z)) V/m`, in either e^{+jωt} or e^{−iωt} convention, as phasor or time domain. It checks consistency (transversality, dispersion relation, direction of travel, lossless attenuation) and can apply the result to the inputs. Ten built-in examples include four deliberately inconsistent ones.
+2. **Local rule-based interpreter** drafts a plot interpretation. You can also copy a ready-made prompt for an external AI, or load an example of flawed AI text.
+3. **Claim verifier** splits pasted text into sentences and checks each quantitative claim against the engine. Categories include Brewster and critical angles, TIR, explicit R/T values, percentages, phase, R + T = 1, T = |t|², impedance matching, loss tangent and decay length.
+
+Each claim gets one of four statuses:
+
+| Status | Meaning |
+|--------|---------|
+| **VERIFIED** | Within tolerance |
+| **WARNING** | Within 3× (angles) or 4× (R/T values) of tolerance |
+| **FAILED** | Outside tolerance, logged with a correction |
+| **NOT APPLICABLE** | Unparsed, needs human review |
+
+## Validation benchmarks
+
+| ID | Case | Checks |
+|----|------|--------|
+| B1 | Air → Glass, θᵢ = 0° | Partial reflection |
+| B2 | Air → Glass, θᵢ = 45° | Born & Wolf trigonometric form (independent route) |
+| B3 | Air → Glass Brewster | arctan(1.5) = 56.31° |
+| B4 | Glass → Air critical angle and TIR | arcsin(1/1.5) = 41.81° |
+| B5 | Air → Lossy dielectric | Real-arithmetic n, κ route |
+| B6 | Air → Copper, 10 GHz | Hagen–Rubens good-conductor reflectance |
+| B7 | Air → Magneto-dielectric | Generalised TE Brewster |
+| B8 | Air → Matched medium | Zero reflection at normal incidence |
+
+The default pass criterion is a relative error below 1 %. A **convergence study** (Δθ = 1, 0.5, 0.1, 0.05, 0.01°) compares grid, refined and interpolated estimates of θ_B, θ_c and θ_pB against analytic or high-resolution references.
+
+## Exports
+
+| Button | File |
+|--------|------|
+| Export current results | `current_results.csv` |
+| Export sweep | `angular_sweep.csv` |
+| Validation export | `validation.csv` |
+| Audit Trail → Export JSON | `audit_trail.json` |
+| Audit Trail → Export CSV | `audit_trail.csv` |
+
+## Assumptions and limitations
+
+- Planar, infinite interface (no curvature, roughness or edge effects).
+- Homogeneous, isotropic, linear, time-invariant media (no anisotropy, chirality, nonlinearity or spatial dispersion).
+- Infinite plane-wave excitation, so beam effects such as the Goos–Hänchen shift are not modelled.
+- μᵣ is real (no magnetic loss). εᵣ and σ are real, frequency-independent values evaluated at the chosen f only.
+- For a lossy incidence medium, θᵢ is used through the formal complex tangential wave number k̃ₓ = n₁ sin θᵢ.
+- Some preset values are representative or assumed rather than measured. Check each preset's note before citing results.
+- The local AI layer is rule-based. It is a transparent checker, not a language model.
+
+## Project structure
+
+Everything lives in one HTML file, organised into numbered JavaScript modules:
+
+| Module | Purpose |
+|--------|---------|
+| 0 | Constants and complex arithmetic |
+| 1 | Material model |
+| 2 | Wave geometry |
+| 3 | Fresnel engine |
+| 4 | Power engine (Poynting) |
+| 5 | Single-angle analysis |
+| 6 | Angular sweep engine |
+| 7 | Special-angle detector |
+| 8 | Independent reference formulae |
+| 9 | Presets |
+| 10 | Validation engine |
+| 11 | Convergence analysis |
+| 12 | Sensitivity and uncertainty |
+| 13 | AI interpretation layer (local, rule-based) |
+| 14 | AI verification layer |
+| 15 | Audit layer |
+
+## Dependencies
+
+| Library | Version | Purpose | Required? |
+|---------|---------|---------|-----------|
+| MathJax | 3 (jsDelivr CDN) | Equation rendering | Optional |
+| Plotly.js | 2.35.2 (CDN) | Interactive plots | Optional (SVG fallback built in) |
+
+The only browser storage used is `localStorage` for the theme preference, and it is wrapped in `try/catch`.
+
+## References
+
+The app includes 19 IEEE-style references (see the **References** tab). They cover Griffiths, Jackson, Born & Wolf, Cheng, Sadiku, Balanis, Hayt & Buck, Ramo/Whinnery/Van Duzer, Hecht, Kong, Chew and Stratton, plus Goos–Hänchen, Johnson & Christy (noble-metal optical constants), Hale & Querry (water), Kaatze (water permittivity), Zhu et al. (frustrated TIR), Brewster (1815) and the JCGM GUM.
+
+## Contributors
+
+| Name | SAP ID |
+|------|--------|
+| Samarth Patel | 590031884 |
+| Daksh Negi | 590031427 |
+| Anand Thosar | 590038810 |
+
+**Project Guide:** Prof. Gagan Anand
